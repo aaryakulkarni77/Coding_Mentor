@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Code Mentor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">&lt;/&gt;</span>
+        <p class="brand-name">AI Code Mentor</p>
+      </div>
+      <span class="header-tag">Your code is read, never run</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="hero" id="hero">
+      <span class="eyebrow">Debugger + tutor for beginners</span>
+      <h1>Understand your bugs, don't just fix them.</h1>
+      <p>Paste your code and get clear explanations, hints that guide you step by step, and practice questions based on your own mistakes.</p>
+    </div>
+
+    <nav aria-label="Lesson steps">
+      <ol class="stepper" id="stepper">
+        <li><button type="button" class="step" data-step="1"><span class="num">1</span><span class="lbl">Enter code</span></button></li>
+        <li><button type="button" class="step" data-step="2"><span class="num">2</span><span class="lbl">Analyze</span></button></li>
+        <li><button type="button" class="step" data-step="3"><span class="num">3</span><span class="lbl">Learn</span></button></li>
+        <li><button type="button" class="step" data-step="4"><span class="num">4</span><span class="lbl">Practice</span></button></li>
+      </ol>
+    </nav>
+
+    <!-- Step 1: Enter code -->
+    <section id="step1" class="step-section" aria-labelledby="h-step1">
+      <div class="layout">
+        <div class="card">
+          <h2 id="h-step1" tabindex="-1">Enter your code</h2>
+          <p class="lead">Choose your language, paste your code, then press <strong>Analyze code</strong>.</p>
+
+          <div class="field">
+            <label for="language">Programming language</label>
+            <select id="language">
+              <option value="">Select a language…</option>
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+              <option value="java">Java</option>
+              <option value="cpp">C++</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="code">Your code</label>
+            <div class="editor-frame">
+              <div class="editor-bar" aria-hidden="true"><i></i><i></i><i></i><span>your-code</span></div>
+              <div class="editor">
+                <div class="gutter" id="gutter" aria-hidden="true">1</div>
+                <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off"
+                  placeholder="Paste or type your code here…" aria-describedby="code-help"></textarea>
+              </div>
+            </div>
+            <p class="help" id="code-help">Tip: press Tab to indent. Press Esc and then Tab to move to the next control.</p>
+          </div>
+
+          <div id="input-error" class="alert alert-error" role="alert" hidden></div>
+
+          <div class="actions">
+            <button type="button" id="analyze-btn" class="btn btn-primary">Analyze code</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="card">
+            <h3>How it works</h3>
+            <ol class="how">
+              <li><strong>Enter</strong> your language and code.</li>
+              <li><strong>Analyze</strong> to see what looks wrong and why.</li>
+              <li><strong>Learn</strong> with hints that guide you step by step.</li>
+              <li><strong>Practice</strong> questions built from your own mistakes.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>My learning progress</h3>
+            <div id="progress-side"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Step 2: Analyze results -->
+    <section id="step2" class="step-section" aria-labelledby="h-step2" hidden>
+      <div id="results"></div>
+    </section>
+
+    <!-- Step 3: Learn -->
+    <section id="step3" class="step-section" aria-labelledby="h-step3" hidden>
+      <div id="learn"></div>
+    </section>
+
+    <!-- Step 4: Practice -->
+    <section id="step4" class="step-section" aria-labelledby="h-step4" hidden>
+      <div id="practice"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>AI Code Mentor reads your code but never runs it. Findings are based on evidence in your code, so treat warnings as things to double-check.</p>
+  </footer>
+
+  <script src="analyzer.js"></script>
+  <script src="practice.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
